@@ -1,0 +1,5 @@
+{"ad_id":"ad_001","campaign_id":"cam_A","headline_ids":["c_001","c_002"],"description_ids":["d_001"],"status":"active","channel":"google_ads","axis":"price_benefit","budget_jpy":3000,"target_cpa":3500,"created_at":"2026-04-01T10:00:00+09:00"}
+{"ad_id":"ad_002","campaign_id":"cam_A","headline_ids":["c_003","c_004"],"description_ids":["d_002"],"status":"active","channel":"google_ads","axis":"question","budget_jpy":3000,"target_cpa":3500,"created_at":"2026-04-01T10:00:00+09:00"}
+{"ad_id":"ad_003","campaign_id":"cam_B","headline_ids":["c_005"],"description_ids":["d_003"],"status":"active","channel":"meta_ads","axis":"benefit","budget_jpy":4000,"target_cpa":4000,"created_at":"2026-04-02T11:00:00+09:00"}
+{"ad_id":"ad_004","campaign_id":"cam_B","headline_ids":["c_006"],"description_ids":["d_004"],"status":"active","channel":"meta_ads","axis":"fud","budget_jpy":4000,"target_cpa":4000,"created_at":"2026-04-02T11:00:00+09:00"}
+{"ad_id":"ad_005","campaign_id":"cam_C","headline_ids":["c_007"],"description_ids":["d_005"],"status":"paused","channel":"google_ads","axis":"celebrity","budget_jpy":2000,"target_cpa":4500,"created_at":"2026-03-20T10:00:00+09:00"}

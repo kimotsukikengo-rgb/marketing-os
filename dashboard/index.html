@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自走マーケティングOS — Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">⚙️</span>
+    <h1>自走マーケティングOS</h1>
+    <span class="phase">Phase 5</span>
+  </div>
+  <div class="meta">
+    <span id="generated-at">loading…</span>
+    <button id="reload">↻ 再読込</button>
+  </div>
+</header>
+
+<main>
+  <!-- KPIカード -->
+  <section class="kpi-grid">
+    <div class="card kpi" data-kpi="ctr"><div class="label">CTR</div><div class="value">–</div><div class="sub">7日平均</div></div>
+    <div class="card kpi" data-kpi="cvr"><div class="label">CVR</div><div class="value">–</div><div class="sub">7日平均</div></div>
+    <div class="card kpi" data-kpi="cpa"><div class="label">CPA</div><div class="value">–</div><div class="sub">7日平均</div></div>
+    <div class="card kpi" data-kpi="roas"><div class="label">ROAS</div><div class="value">–</div><div class="sub">7日平均</div></div>
+  </section>
+
+  <div class="grid-2">
+    <!-- キャンペーン別 -->
+    <section class="card">
+      <h2>📊 キャンペーン別実績</h2>
+      <table id="campaigns">
+        <thead><tr><th>ID</th><th>費用</th><th>CTR</th><th>CVR</th><th>CPA</th><th>ROAS</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- 異常検知 -->
+    <section class="card">
+      <h2>⚠️ 異常検知</h2>
+      <div id="anomalies" class="list"></div>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <!-- A/Bテスト -->
+    <section class="card">
+      <h2>🧪 A/Bテスト（ベイジアン）</h2>
+      <div id="experiments" class="list"></div>
+    </section>
+
+    <!-- 予算配分 -->
+    <section class="card">
+      <h2>💰 予算配分（Thompson Sampling）</h2>
+      <div id="allocation"></div>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <!-- メモリ -->
+    <section class="card">
+      <h2>🧠 メモリ状態</h2>
+      <div id="memory" class="mem-grid"></div>
+    </section>
+
+    <!-- ガードレール -->
+    <section class="card">
+      <h2>🛑 ガードレール</h2>
+      <div id="guardrails" class="list"></div>
+    </section>
+  </div>
+
+  <div class="grid-2">
+    <!-- 実行アクション -->
+    <section class="card">
+      <h2>🎯 実行アクション（executor）</h2>
+      <div id="actions" class="list"></div>
+    </section>
+
+    <!-- オブザーバビリティ -->
+    <section class="card">
+      <h2>📡 オブザーバビリティ</h2>
+      <div id="observability"></div>
+    </section>
+  </div>
+
+  <!-- TODO -->
+  <section class="card">
+    <h2>✅ 本日のTODO</h2>
+    <div id="todos" class="list"></div>
+  </section>
+
+  <!-- 組織図 -->
+  <section class="card">
+    <h2>🏢 組織（8部署 / 39スキル）</h2>
+    <div class="org">
+      <div class="dept" data-dept="secretary"><h3>秘書</h3><p>5 skills</p><small>TODO・ブリーフィング</small></div>
+      <div class="dept" data-dept="ceo"><h3>CEO（統括AI）</h3><p>6 skills</p><small>ルーティング・連携</small></div>
+      <div class="dept" data-dept="ad_copy"><h3>広告コピー生成部</h3><p>5 skills</p><small>見出し・説明文生成</small></div>
+      <div class="dept" data-dept="data_mgmt"><h3>データ管理部</h3><p>4 skills</p><small>マスタ・実績・実験</small></div>
+      <div class="dept" data-dept="creative"><h3>クリエイティブ部</h3><p>4 skills</p><small>バナー・ビジュアル</small></div>
+      <div class="dept" data-dept="distribution"><h3>配信連携部</h3><p>4 skills</p><small>Google/Meta API</small></div>
+      <div class="dept" data-dept="analytics"><h3>分析部</h3><p>6 skills</p><small>統計検定・異常検知</small></div>
+      <div class="dept" data-dept="memory"><h3>メモリ管理部</h3><p>5 skills</p><small>パターン蓄積・学習</small></div>
+    </div>
+  </section>
+
+  <!-- 自律ループ -->
+  <section class="card">
+    <h2>🔄 自律処理ループ</h2>
+    <div class="loop">
+      <span>1. 広告生成</span>→<span>2. データ蓄積</span>→<span>3. クリエイティブ</span>→<span>4. 広告配信</span>→<span>5. 結果取得</span>→<span>6. 分析</span>→<span>7. 学習反映</span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <small>自走マーケティングOS v0.1 — ベイジアン/Bandit/ガードレール駆動</small>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  {
+    "action": "update_budget",
+    "platform": "google_ads",
+    "campaign_id": "cam_A",
+    "budget_jpy": 26817
+  },
+  {
+    "action": "update_budget",
+    "platform": "meta_ads",
+    "campaign_id": "cam_B",
+    "budget_jpy": 23183
+  }
+]

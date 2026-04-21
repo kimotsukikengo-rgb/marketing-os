@@ -1,0 +1,18 @@
+{"copy_id":"c_001","type":"headline","text":"月額3,980円で始める自走マーケ","axis":"price_benefit","chars":16,"created_at":"2026-04-01T10:00:00+09:00"}
+{"copy_id":"c_002","type":"headline","text":"運用工数を80%削減","axis":"price_benefit","chars":10,"created_at":"2026-04-01T10:00:00+09:00"}
+{"copy_id":"c_003","type":"headline","text":"広告運用、ほんとにそのままでいい？","axis":"question","chars":17,"created_at":"2026-04-01T10:00:00+09:00"}
+{"copy_id":"c_004","type":"headline","text":"AIが24h回す。あなたは戦略に。","axis":"question","chars":17,"created_at":"2026-04-01T10:00:00+09:00"}
+{"copy_id":"c_005","type":"headline","text":"CTR2倍を実現する新しい選択肢","axis":"benefit","chars":15,"created_at":"2026-04-02T11:00:00+09:00"}
+{"copy_id":"c_006","type":"headline","text":"運用失敗の70%は人為ミス","axis":"fud","chars":12,"created_at":"2026-04-02T11:00:00+09:00"}
+{"copy_id":"c_007","type":"headline","text":"芸能人も愛用","axis":"celebrity","chars":6,"created_at":"2026-03-20T10:00:00+09:00"}
+{"copy_id":"d_001","type":"description","text":"AIが8部署を自走駆動。朝会から学習まで全自動。","axis":"price_benefit","chars":24,"created_at":"2026-04-01T10:00:00+09:00"}
+{"copy_id":"d_002","type":"description","text":"なぜ広告運用は属人的なのか？答えはAI組織にある。","axis":"question","chars":26,"created_at":"2026-04-01T10:00:00+09:00"}
+{"copy_id":"d_003","type":"description","text":"統計検定で勝ちパターンを自動蓄積。無駄な配信をゼロへ。","axis":"benefit","chars":26,"created_at":"2026-04-02T11:00:00+09:00"}
+{"copy_id":"d_004","type":"description","text":"配信ミスで年間数百万円の損失も。自走OSで防ぐ。","axis":"fud","chars":24,"created_at":"2026-04-02T11:00:00+09:00"}
+{"copy_id":"d_005","type":"description","text":"あの芸能人も愛用中！","axis":"celebrity","chars":10,"created_at":"2026-03-20T10:00:00+09:00"}
+{"copy_id": "c_20260414_be6c1501", "type": "headline", "text": "[MOCK-question] サンプルコピー#1：自走マーケOSでCPAを削減", "axis": "question", "chars": 40, "created_at": "2026-04-14T08:32:57+09:00", "source": "mock"}
+{"copy_id": "c_20260414_1424a5df", "type": "headline", "text": "[MOCK-question] サンプルコピー#2：自走マーケOSでCPAを削減", "axis": "question", "chars": 40, "created_at": "2026-04-14T08:32:57+09:00", "source": "mock"}
+{"copy_id": "c_20260414_387e8fc3", "type": "headline", "text": "[MOCK-question] サンプルコピー#3：自走マーケOSでCPAを削減", "axis": "question", "chars": 40, "created_at": "2026-04-14T08:32:57+09:00", "source": "mock"}
+{"copy_id": "c_20260414_a1f37896", "type": "headline", "text": "[MOCK-benefit] サンプルコピー#1：自走マーケOSでCPAを削減", "axis": "benefit", "chars": 39, "created_at": "2026-04-14T10:25:30+09:00", "source": "mock"}
+{"copy_id": "c_20260414_6fbd19f7", "type": "headline", "text": "[MOCK-benefit] サンプルコピー#2：自走マーケOSでCPAを削減", "axis": "benefit", "chars": 39, "created_at": "2026-04-14T10:25:30+09:00", "source": "mock"}
+{"copy_id": "c_20260414_19e2b82a", "type": "headline", "text": "[MOCK-benefit] サンプルコピー#3：自走マーケOSでCPAを削減", "axis": "benefit", "chars": 39, "created_at": "2026-04-14T10:25:30+09:00", "source": "mock"}

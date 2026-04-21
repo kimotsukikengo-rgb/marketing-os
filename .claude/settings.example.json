@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 scripts/*)",
+      "Read(//*)",
+      "Write(data/**)",
+      "Write(dashboard/state.json)",
+      "Edit(data/**)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Write(.env)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command", "command": "python3 scripts/daily_loop.py 2>&1 | head -40" }
+        ]
+      }
+    ]
+  }
+}

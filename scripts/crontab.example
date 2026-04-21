@@ -1,0 +1,15 @@
+# 自走マーケティングOS — Linux cron 設定例
+# `crontab -e` で貼り付け、PATHとプロジェクトパスを調整してください
+
+# 環境変数
+PATH=/usr/local/bin:/usr/bin:/bin
+PROJECT=/opt/marketing-os
+
+# 毎日09:00 JST（UTCなら 00:00）に daily_loop
+0 9 * * * cd $PROJECT && /usr/bin/python3 scripts/daily_loop.py >> data/logs/daily.log 2>&1
+
+# 15分ごとに軽量ループ（異常検知＋ガードレール＋実行）
+*/15 * * * * cd $PROJECT && /usr/bin/python3 scripts/daily_loop.py --quick >> data/logs/quick.log 2>&1
+
+# 週次レビュー 月曜 09:30
+30 9 * * 1 cd $PROJECT && /usr/bin/python3 scripts/daily_loop.py --weekly >> data/logs/weekly.log 2>&1

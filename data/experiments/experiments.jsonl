@@ -1,0 +1,2 @@
+{"exp_id":"exp_001","hypothesis":"価格訴求(A) > 問いかけ訴求(B) でCVRが+15%","variants":[{"id":"A","ad_ids":["ad_001"]},{"id":"B","ad_ids":["ad_002"]}],"metric":"cvr","method":"bayesian","status":"running","required_samples":17600,"started_at":"2026-04-07T00:00:00+09:00"}
+{"exp_id":"exp_002","hypothesis":"ベネフィット訴求(A) > FUD訴求(B) でCPAが改善","variants":[{"id":"A","ad_ids":["ad_003"]},{"id":"B","ad_ids":["ad_004"]}],"metric":"cpa","method":"bayesian","status":"running","required_samples":15000,"started_at":"2026-04-07T00:00:00+09:00"}

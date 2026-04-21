@@ -1,0 +1,6 @@
+{
+  "client_id": "",
+  "client_secret": "",
+  "refresh_token": "",
+  "api_base": "https://api.canva.com/rest/v1"
+}

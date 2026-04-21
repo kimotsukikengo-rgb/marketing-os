@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自走マーケティングOS — マニュアル</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        brand: {50:'#effcfc',100:'#d7f6f8',200:'#b3edf1',300:'#79dfe6',400:'#38c8d4',500:'#1aacb8',600:'#0e8d9b',700:'#10727e',800:'#155d67',900:'#174e57',950:'#08333a'},
+        surface: {50:'#f7f9fb',100:'#edf1f5',200:'#dde4eb',300:'#c4ced9'},
+        ink: {900:'#0f1a20',800:'#1a2b33',700:'#2a3f4a',600:'#3d5562',500:'#587383'}
+      }
+    }
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;900&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+<style>
+  body{font-family:'Noto Sans JP',sans-serif;color:#0f1a20;background:#f0f4f7}
+  .font-outfit{font-family:'Outfit',sans-serif}
+  .font-mono{font-family:'DM Mono',monospace}
+  .noise{position:relative;overflow:hidden}
+  .noise::after{content:'';position:absolute;inset:0;opacity:.06;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+  .glow:hover{box-shadow:0 0 20px 4px rgba(26,172,184,.15)}
+  .card{background:rgba(255,255,255,.7);backdrop-filter:blur(8px);border:1px solid rgba(0,0,0,.06);border-radius:16px;transition:all .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.08)}
+  .badge{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+  .progress-bar{height:10px;border-radius:6px;background:#dde4eb;overflow:hidden}
+  .progress-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#0e8d9b,#1aacb8,#38c8d4)}
+  .loop-step{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:'Outfit',sans-serif;background:#1aacb8;flex-shrink:0}
+  .loop-arrow{color:#b3edf1;font-size:24px;flex-shrink:0}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  section{animation:fadeUp .6s cubic-bezier(.16,1,.3,1) both}
+  .kpi-card{position:relative;overflow:hidden}
+  .kpi-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;border-radius:4px 0 0 4px}
+  .kpi-card[data-c="teal"]::before{background:#1aacb8}
+  .kpi-card[data-c="violet"]::before{background:#8b5cf6}
+  .kpi-card[data-c="amber"]::before{background:#f59e0b}
+  .kpi-card[data-c="green"]::before{background:#10b981}
+  .how-card{border-left:4px solid #1aacb8}
+  .cmd{background:#0f1a20;color:#79dfe6;padding:6px 12px;border-radius:8px;font-family:'DM Mono',monospace;font-size:13px;display:block;margin-top:8px;overflow-x:auto;white-space:nowrap}
+  .cmd-gray{color:#587383}
+</style>
+</head>
+<body>
+<!-- ============================================ -->
+<!-- HEADER -->
+<!-- ============================================ -->
+<header class="noise relative bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 text-white py-20 px-6">
+  <div class="relative z-10 max-w-5xl mx-auto text-center">
+    <p class="text-brand-300 text-sm font-semibold tracking-widest uppercase mb-4">Claude Code Company</p>
+    <h1 class="font-outfit text-5xl md:text-6xl font-800 leading-tight mb-4">自走マーケティングOS</h1>
+    <p class="text-brand-200 text-lg max-w-2xl mx-auto mb-8">広告運用自動化システム — Google Ads / Meta Ads の運用サイクルを全自動で回す</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <span class="badge bg-brand-400/20 text-brand-100"><i data-lucide="rocket" class="w-4 h-4"></i> Phase 6 — 全自動運用</span>
+      <span class="badge bg-brand-400/20 text-brand-100"><i data-lucide="building-2" class="w-4 h-4"></i> 8モジュール</span>
+      <span class="badge bg-brand-400/20 text-brand-100"><i data-lucide="zap" class="w-4 h-4"></i> 39スキル</span>
+      <span class="badge bg-brand-400/20 text-brand-100"><i data-lucide="file-code-2" class="w-4 h-4"></i> 60ファイル</span>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 py-12 space-y-14">
+
+<!-- ============================================ -->
+<!-- 操作方法（最重要：これがないと何もできない） -->
+<!-- ============================================ -->
+<section>
+  <h2 class="font-outfit text-2xl font-700 mb-2 flex items-center gap-2"><i data-lucide="monitor" class="w-6 h-6 text-brand-500"></i> 操作方法 — このシステムの使い方</h2>
+  <p class="text-sm text-ink-600 mb-6">本システムには <strong>3つの使い方</strong> があります。どれを使っても同じ結果が得られます。</p>
+
+  <div class="space-y-4">
+    <!-- 方法A -->
+    <div class="card how-card p-5">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="badge bg-brand-100 text-brand-700 text-xs">方法A</span>
+        <h3 class="font-bold">Claude Code で日本語入力する（対話型）</h3>
+      </div>
+      <p class="text-sm text-ink-600 mb-3">VS Code / ターミナル / Webブラウザ で <strong>Claude Code</strong> を開き、<code class="bg-surface-100 px-1.5 py-0.5 rounded text-sm">自走マーケティングOS/</code> フォルダをワークスペースにします。<br>あとはチャット欄に日本語で指示を入力するだけです。Claude が裏側のPythonスクリプトを自動で呼び出します。</p>
+      <div class="bg-surface-50 rounded-lg p-4 space-y-2 text-sm">
+        <p class="text-ink-500 font-semibold">Claude Code 画面での入力例：</p>
+        <p><code class="font-mono text-brand-700">おはよう</code> → KPI取得・異常検知・予算配分・ブリーフィングを一括実行</p>
+        <p><code class="font-mono text-brand-700">低成果広告を改善して</code> → 低CPA広告を特定し、コピー再生成・テスト設計まで実行</p>
+        <p><code class="font-mono text-brand-700">見出しを10パターン生成して</code> → Claude APIでコピーを生成</p>
+      </div>
+      <p class="text-xs text-ink-500 mt-3">スラッシュコマンド（<code>/おはよう</code> <code>/週次レビュー</code> 等）も使えます。.claude/commands/ に定義されています。</p>
+    </div>
+
+    <!-- 方法B -->
+    <div class="card how-card p-5">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="badge bg-brand-100 text-brand-700 text-xs">方法B</span>
+        <h3 class="font-bold">ターミナルで Python コマンドを直接実行する</h3>
+      </div>
+      <p class="text-sm text-ink-600 mb-3">ターミナル（Terminal.app / iTerm / VS Code内ターミナル）で <code class="bg-surface-100 px-1.5 py-0.5 rounded text-sm">自走マーケティングOS/</code> に移動し、以下のコマンドを実行します。</p>
+      <div class="space-y-1">
+        <code class="cmd"><span class="cmd-gray">$</span> python3 scripts/daily_loop.py</code>
+        <code class="cmd"><span class="cmd-gray">$</span> python3 scripts/daily_loop.py --quick</code>
+        <code class="cmd"><span class="cmd-gray">$</span> python3 scripts/copy_gen.py --n 5 --axis price_benefit</code>
+      </div>
+      <p class="text-xs text-ink-500 mt-3">Python 3.9以上が必要です。<code>pip install -r requirements.txt</code> で依存を入れてください。</p>
+    </div>
+
+    <!-- 方法C -->
+    <div class="card how-card p-5">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="badge bg-green-100 text-green-700 text-xs">方法C 推奨</span>
+        <h3 class="font-bold">自動実行（cron / launchd） — 人間の操作は不要</h3>
+      </div>
+      <p class="text-sm text-ink-600 mb-3">一度セットアップすれば、macOS の launchd（または Linux の cron）がスクリプトを定時実行します。<br>人間は <strong>Slack通知を確認するだけ</strong> で、critical違反時のみ介入します。</p>
+      <div class="space-y-1">
+        <code class="cmd"><span class="cmd-gray"># macOS: 毎朝9時 + 15分ごとに自動実行</span></code>
+        <code class="cmd"><span class="cmd-gray">$</span> bash scripts/install_launchd.sh</code>
+      </div>
+      <p class="text-xs text-ink-500 mt-3">セットアップ手順の詳細は <code>docs/setup.md</code> を参照してください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- システム構成（旧：組織構造） -->
+<!-- ============================================ -->
+<section>
+  <h2 class="font-outfit text-2xl font-700 mb-2 flex items-center gap-2"><i data-lucide="network" class="w-6 h-6 text-brand-500"></i> システム構成</h2>
+  <p class="text-sm text-ink-600 mb-6">このシステムは<strong>8つの Python モジュール</strong>で構成されています。各モジュールは特定の役割を持ち、daily_loop.py が統括して呼び出します。</p>
+
+  <!-- Core -->
+  <div class="grid md:grid-cols-3 gap-4 mb-6">
+    <div class="card p-5 text-center border-2 border-amber-200 bg-amber-50/60">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-amber-100 text-amber-700 mb-3"><i data-lucide="crown" class="w-6 h-6"></i></div>
+      <h3 class="font-bold text-lg">あなた（運用者）</h3>
+      <p class="text-ink-600 text-sm mt-1">初期設定・最終承認・Slack通知確認</p>
+      <p class="text-xs text-ink-500 mt-2">critical違反時にSlack/メールで通知が届きます</p>
+    </div>
+    <div class="card p-5 text-center">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-100 text-brand-700 mb-3"><i data-lucide="bot" class="w-6 h-6"></i></div>
+      <h3 class="font-bold text-lg">daily_loop.py</h3>
+      <p class="text-ink-600 text-sm mt-1">全モジュールを順番に呼び出す統括スクリプト</p>
+      <p class="font-mono text-xs text-brand-600 mt-2">scripts/daily_loop.py</p>
+    </div>
+    <div class="card p-5 text-center border-2 border-brand-200">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-brand-100 text-brand-700 mb-3"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+      <h3 class="font-bold text-lg">executor.py</h3>
+      <p class="text-ink-600 text-sm mt-1">判定結果を実APIに反映する実行エンジン</p>
+      <p class="font-mono text-xs text-brand-600 mt-2">scripts/executor.py</p>
+    </div>
+  </div>
+
+  <!-- Modules -->
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div class="card p-5 glow">
+      <div class="flex items-center gap-2 mb-2"><i data-lucide="pen-tool" class="w-5 h-5 text-brand-500"></i><h3 class="font-bold">コピー生成</h3><span class="badge bg-green-100 text-green-700 text-xs">稼働中</span></div>
+      <p class="text-sm text-ink-600">Claude APIで見出し・説明文を自動生成。NGワード自動フィルタ付き。</p>
+      <p class="font-mono text-xs text-brand-600 mt-2">scripts/copy_gen.py</p>
+    </div>
+    <div class="card p-5 glow">
+      <div class="flex items-center gap-2 mb-2"><i data-lucide="database" class="w-5 h-5 text-brand-500"></i><h3 class="font-bold">データ管理</h3><span class="badge bg-green-100 text-green-700 text-xs">稼働中</span></div>
+      <p class="text-sm text-ink-600">広告マスタ・KPI実績・実験定義をJSONLで一元管理。</p>
+      <p class="font-mono text-xs text-brand-600 mt-2">scripts/lib.py + data/</p>
+    </div>
+    <div class="card p-5 glow">
+      <div class="flex items-center gap-2 mb-2"><i data-lucide="palette" class="w-5 h-5 text-brand-500"></i><h3 class="font-bold">クリエイティブ生成</h3><span class="badge bg-green-100 text-green-700 text-xs">稼働中</span></div>
+      <p class="text-sm text-ink-600">Canva APIでテンプレにコピーを流し込み、バナーを自動量産。</p>
+      <p class="font-mono text-xs text-brand-600 mt-2">scripts/creative_gen.py</p>
+    </div>
+    <div class="card p-5 glow">
+      <div class="flex items-center gap-2 mb-2"><i data-lucide="send" class="w-5 h-5 text-brand-500"></i><h3 class="font-bold">配信連携</h3><span class="badge bg-green-100 text-green-700 text-xs">稼働中</span></div>
+      <p class="text-sm text-ink-600">Google Ads API / Meta APIでKPI取得・広告の停止/再開/予算変更/新規作成。</p>
+      <p class="font-mono text-xs text-brand-600 mt-2">scripts/platforms/google_ads.py, meta_ads.py</p>
+    </div>
+    <div class="card p-5 glow">
+      <div class="flex items-center gap-2 mb-2"><i data-lucide="bar-chart-3" class="w-5 h-5 text-brand-500"></i><h3 class="font-bold">分析エンジン</h3><span class="badge bg-green-100 text-green-700 text-xs">稼働中</span></div>
+      <p class="text-sm text-ink-600">ベイジアンA/B判定・Z-score異常検知・Thompson Sampling予算配分。</p>
+      <p class="font-mono text-xs text-brand-600 mt-2">scripts/stat_test.py, anomaly.py, bandit.py</p>
+    </div>
+    <div class="card p-5 glow">
+      <div class="flex items-center gap-2 mb-2"><i data-lucide="brain" class="w-5 h-5 text-brand-500"></i><h3 class="font-bold">学習メモリ</h3><span class="badge bg-green-100 text-green-700 text-xs">稼働中</span></div>
+      <p class="text-sm text-ink-600">勝ちパターン自動登録・負けパターン回避・劣化検知で自動retired。</p>
+      <p class="font-mono text-xs text-brand-600 mt-2">scripts/update_memory.py + data/memory/</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 自律処理ループ -->
+<!-- ============================================ -->
+<section>
+  <h2 class="font-outfit text-2xl font-700 mb-6 flex items-center gap-2"><i data-lucide="refresh-cw" class="w-6 h-6 text-brand-500"></i> 自律処理ループ</h2>
+  <div class="card p-8">
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <div class="loop-step">1</div><span class="text-sm font-semibold">広告生成</span><span class="loop-arrow">&rarr;</span>
+      <div class="loop-step">2</div><span class="text-sm font-semibold">データ蓄積</span><span class="loop-arrow">&rarr;</span>
+      <div class="loop-step">3</div><span class="text-sm font-semibold">クリエイティブ</span><span class="loop-arrow">&rarr;</span>
+      <div class="loop-step">4</div><span class="text-sm font-semibold">広告配信</span><span class="loop-arrow">&rarr;</span>
+      <div class="loop-step">5</div><span class="text-sm font-semibold">結果取得</span><span class="loop-arrow">&rarr;</span>
+      <div class="loop-step">6</div><span class="text-sm font-semibold">分析</span><span class="loop-arrow">&rarr;</span>
+      <div class="loop-step">7</div><span class="text-sm font-semibold">学習反映</span>
+    </div>
+    <p class="text-center text-ink-500 text-sm mt-6"><code class="font-mono bg-surface-100 px-2 py-0.5 rounded">python3 scripts/daily_loop.py</code> を実行するたびに、このループが1回転します。<br>cron/launchd を設定すれば、毎朝9時 + 15分ごとに自動で回り続けます。</p>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- KPIダッシュボード -->
+<!-- ============================================ -->
+<section>
+  <h2 class="font-outfit text-2xl font-700 mb-2 flex items-center gap-2"><i data-lucide="activity" class="w-6 h-6 text-brand-500"></i> KPIダッシュボード</h2>
+  <p class="text-sm mb-6"><span class="badge bg-amber-100 text-amber-700">SAMPLE DATA</span> <code class="font-mono text-xs">python3 scripts/daily_loop.py</code> 実行で <code class="font-mono text-xs">dashboard/state.json</code> に自動出力されます</p>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="card kpi-card p-5" data-c="teal"><p class="text-xs text-ink-500 uppercase tracking-wider">CTR</p><p class="font-outfit text-3xl font-700 mt-1">3.00%</p><p class="text-sm text-green-600 mt-1">+0.03%pt 前日比</p></div>
+    <div class="card kpi-card p-5" data-c="violet"><p class="text-xs text-ink-500 uppercase tracking-wider">CVR</p><p class="font-outfit text-3xl font-700 mt-1">4.00%</p><p class="text-sm text-green-600 mt-1">+0.45%pt 前日比</p></div>
+    <div class="card kpi-card p-5" data-c="amber"><p class="text-xs text-ink-500 uppercase tracking-wider">CPA</p><p class="font-outfit text-3xl font-700 mt-1">&yen;3,333</p><p class="text-sm text-green-600 mt-1">-3% 改善</p></div>
+    <div class="card kpi-card p-5" data-c="green"><p class="text-xs text-ink-500 uppercase tracking-wider">ROAS</p><p class="font-outfit text-3xl font-700 mt-1">3.50x</p><p class="text-sm text-green-600 mt-1">+0.15 前日比</p></div>
+  </div>
+  <div class="card p-5 overflow-x-auto">
+    <h3 class="font-bold text-sm mb-3">キャンペーン別実績 <span class="text-ink-500 font-normal">2026-04-13</span></h3>
+    <table class="w-full text-sm">
+      <thead><tr class="border-b border-surface-200 text-ink-500 text-left"><th class="py-2 pr-4">キャンペーン</th><th class="py-2 pr-4">費用</th><th class="py-2 pr-4">CTR</th><th class="py-2 pr-4">CVR</th><th class="py-2 pr-4">CPA</th><th class="py-2">ROAS</th></tr></thead>
+      <tbody class="font-mono text-sm">
+        <tr class="border-b border-surface-100"><td class="py-2 pr-4 font-sans font-medium">cam_A（価格訴求）</td><td class="py-2 pr-4">&yen;42,222</td><td class="py-2 pr-4">2.86%</td><td class="py-2 pr-4">4.19%</td><td class="py-2 pr-4">&yen;213</td><td class="py-2 text-green-600 font-bold">4.11x</td></tr>
+        <tr><td class="py-2 pr-4 font-sans font-medium">cam_B（ベネフィット/FUD）</td><td class="py-2 pr-4">&yen;54,930</td><td class="py-2 pr-4">2.53%</td><td class="py-2 pr-4">3.59%</td><td class="py-2 pr-4">&yen;465</td><td class="py-2">1.50x</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- A/Bテスト（ベイジアン） -->
+<!-- ============================================ -->
+<section>
+  <h2 class="font-outfit text-2xl font-700 mb-6 flex items-center gap-2"><i data-lucide="flask-conical" class="w-6 h-6 text-brand-500"></i> A/Bテスト（ベイジアン）</h2>
+  <div class="grid md:grid-cols-2 gap-4">
+    <div class="card p-5">
+      <div class="flex items-center justify-between mb-3"><span class="font-mono text-sm text-brand-600">exp_001</span><span class="badge bg-green-100 text-green-700"><i data-lucide="check-circle" class="w-3 h-3"></i> A_wins</span></div>
+      <p class="font-bold mb-3">見出し訴求パターンテスト</p>
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <div class="bg-brand-50 rounded-lg p-3"><p class="text-xs text-ink-500 mb-1">Variant A（数字訴求）</p><p class="text-sm font-medium">「業務効率を3倍に改善」</p></div>
+        <div class="bg-surface-50 rounded-lg p-3"><p class="text-xs text-ink-500 mb-1">Variant B（問いかけ型）</p><p class="text-sm font-medium">「まだ手動で運用してますか？」</p></div>
+      </div>
+      <div class="font-mono text-sm space-y-1">
+        <p>P(A&gt;B) = <span class="font-bold text-green-700">98.2%</span></p>
+        <p>期待リフト: +36.0% / 95%CI: [+2.2%, +79.8%]</p>
+        <p class="text-ink-500">metric: CVR / method: bayesian (Beta-Binomial MC 20,000回)</p>
+      </div>
+    </div>
+    <div class="card p-5">
+      <div class="flex items-center justify-between mb-3"><span class="font-mono text-sm text-brand-600">exp_002</span><span class="badge bg-green-100 text-green-700"><i data-lucide="check-circle" class="w-3 h-3"></i> A_wins</span></div>
+      <p class="font-bold mb-3">ベネフィット vs FUD 訴求テスト</p>
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <div class="bg-brand-50 rounded-lg p-3"><p class="text-xs text-ink-500 mb-1">Variant A（ベネフィット）</p><p class="text-sm font-medium">「CTR2倍を実現する新しい選択肢」</p></div>
+        <div class="bg-surface-50 rounded-lg p-3"><p class="text-xs text-ink-500 mb-1">Variant B（FUD）</p><p class="text-sm font-medium">「運用失敗の70%は人為ミス」</p></div>
+      </div>
+      <div class="font-mono text-sm space-y-1">
+        <p>P(A&gt;B) = <span class="font-bold text-green-700">98.1%</span></p>
+        <p>期待リフト: +52.4% / 95%CI: [+2.3%, +121.7%]</p>
+        <p class="text-ink-500">metric: CPA / method: bayesian (ROPE &plusmn;2%)</p>
+      </div>
+    </div>
+  </div>
+  <p class="text-xs text-ink-500 mt-3"><i data-lucide="info" class="w-3 h-3 inline"></i> 判定実行: <code class="font-mono">python3 scripts/stat_test.py --exp exp_001</code></p>
+</section>
+
+<!-- ============================================ -->
+<!-- メモリ状態 -->
+<!-- ============================================ -->
+<section>
+  <h2 class="font-outfit text-2xl font-700 mb-6 flex items-center gap-2"><i data-lucide="brain" class="w-6 h-6 text-brand-500"></i> 学習メモリ</h2>
+  <div class="grid sm:grid-cols-3 gap-4 mb-4">
+    <div class="card p-5 text-center"><p class="font-outfit text-4xl font-700 text-green-600">2</p><p class="text-sm text-ink-600 mt-1">勝ちパターン</p><p class="text-xs text-ink-500">統計検証済 (P(A&gt;B)&ge;0.95)</p></div>
+    <div class="card p-5 text-center"><p class="font-outfit text-4xl font-700 text-red-500">2</p><p class="text-sm text-ink-600 mt-1">負けパターン</p><p class="text-xs text-ink-500">この型は自動的に回避</p></div>
+    <div class="card p-5 text-center"><p class="font-outfit text-4xl font-700 text-brand-500">20%</p><p class="text-sm text-ink-600 mt-1">探索枠設定</p><p class="text-xs text-ink-500">過学習防止 (Thompson Sampling)</p></div>
+  </div>
+  <div class="card p-4 bg-brand-50/50"><p class="text-sm text-ink-600"><i data-lucide="info" class="w-4 h-4 inline text-brand-500"></i> <code class="font-mono text-xs">data/memory/patterns.jsonl</code> に保存。<code class="font-mono text-xs">daily_loop.py --weekly</code> 実行時にベイジアン検定で自動更新されます。</p></div>
+</section>
+
+<!-- ============================================ -->
+<!-- ガードレール -->
+<!-- ============================================ -->
+<section>
+  <h2 class="font-outfit text-2xl font-700 mb-6 flex items-center gap-2"><i data-lucide="shield-check" class="w-6 h-6 text-brand-500"></i> ガードレール（4層安全装置）</h2>
+  <div class="grid sm:grid-cols-2 gap-4">
+    <div class="card p-5"><div class="flex items-center gap-2 mb-2"><span class="badge bg-blue-100 text-blue-700 text-xs">Layer 1</span><h3 class="font-bold">判定層</h3></div><p class="text-sm text-ink-600">CPA &gt; target &times; 1.5 で自動 pause。日次予算上限 &yen;50,000。</p><p class="font-mono text-xs text-ink-500 mt-1">scripts/guardrails.py</p></div>
+    <div class="card p-5"><div class="flex items-center gap-2 mb-2"><span class="badge bg-purple-100 text-purple-700 text-xs">Layer 2</span><h3 class="font-bold">実行層</h3></div><p class="text-sm text-ink-600">1日の pause 上限10件、新規作成上限20件。Idempotency key で重複防止。</p><p class="font-mono text-xs text-ink-500 mt-1">scripts/executor.py</p></div>
+    <div class="card p-5"><div class="flex items-center gap-2 mb-2"><span class="badge bg-red-100 text-red-700 text-xs">Layer 3</span><h3 class="font-bold">ハードキャップ</h3></div><p class="text-sm text-ink-600">&yen;100,000 を超える予算操作は即ブロック。どのモードでも突破不可。</p><p class="font-mono text-xs text-ink-500 mt-1">config/system.yaml &rarr; safety.hard_budget_cap_jpy</p></div>
+    <div class="card p-5"><div class="flex items-center gap-2 mb-2"><span class="badge bg-amber-100 text-amber-700 text-xs">Layer 4</span><h3 class="font-bold">モード制限</h3></div><p class="text-sm text-ink-600">dry_run（ログのみ）&rarr; sandbox（テスト環境）&rarr; production（本番）の3段階。</p><p class="font-mono text-xs text-ink-500 mt-1">config/system.yaml &rarr; mode</p></div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 導入フェーズ進捗 -->
+<!-- ============================================ -->
+<section>
+  <h2 class="font-outfit text-2xl font-700 mb-6 flex items-center gap-2"><i data-lucide="git-branch" class="w-6 h-6 text-brand-500"></i> 導入フェーズ</h2>
+  <div class="card p-6 space-y-5">
+    <div><div class="flex justify-between text-sm mb-1"><span class="font-semibold">Phase 0-4 — 各モジュール個別実装</span><span class="text-green-600 font-mono">完了</span></div><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div></div>
+    <div><div class="flex justify-between text-sm mb-1"><span class="font-semibold">Phase 5 — 全モジュール統合 + サンプルデータ検証</span><span class="text-green-600 font-mono">完了</span></div><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div></div>
+    <div><div class="flex justify-between text-sm mb-1"><span class="font-semibold">Phase 6 — Google/Meta/Claude/Canva API接続 + 全自動化</span><span class="text-brand-600 font-mono font-bold">稼働中</span></div><div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div></div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- コマンド一覧 -->
+<!-- ============================================ -->
+<section>
+  <h2 class="font-outfit text-2xl font-700 mb-4 flex items-center gap-2"><i data-lucide="terminal" class="w-6 h-6 text-brand-500"></i> コマンド一覧</h2>
+  <p class="text-sm text-ink-600 mb-6">全てのコマンドには <strong>2つの実行方法</strong> があります。Claude Code で日本語入力するか、ターミナルで直接実行するかです。</p>
+
+  <h3 class="font-bold text-sm text-ink-700 mb-3 flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i> メインワークフロー（複数モジュール連携）</h3>
+  <div class="space-y-3 mb-8">
+    <div class="card p-4">
+      <div class="flex items-center gap-2 mb-1"><span class="badge bg-amber-500/10 text-amber-700 text-xs">4モジュール連携</span><p class="font-bold text-sm">朝会ブリーフィング</p></div>
+      <p class="text-xs text-ink-500">KPI取得 &rarr; 異常検知 &rarr; ガードレール判定 &rarr; 予算配分 &rarr; 通知 &rarr; ダッシュボード更新</p>
+      <div class="grid sm:grid-cols-2 gap-2 mt-2">
+        <div class="bg-surface-50 rounded-lg px-3 py-2"><p class="text-xs text-ink-500">Claude Code 入力</p><p class="font-mono text-sm text-brand-700">おはよう</p></div>
+        <div class="bg-ink-900 rounded-lg px-3 py-2"><p class="text-xs text-ink-400">ターミナル</p><p class="font-mono text-sm text-green-300">python3 scripts/daily_loop.py</p></div>
+      </div>
+    </div>
+    <div class="card p-4">
+      <div class="flex items-center gap-2 mb-1"><span class="badge bg-amber-500/10 text-amber-700 text-xs">5モジュール連携</span><p class="font-bold text-sm">低成果広告の改善</p></div>
+      <p class="text-xs text-ink-500">低CPA広告特定 &rarr; 原因分析 &rarr; コピー再生成 &rarr; A/B実験設計 &rarr; 配信準備</p>
+      <div class="grid sm:grid-cols-2 gap-2 mt-2">
+        <div class="bg-surface-50 rounded-lg px-3 py-2"><p class="text-xs text-ink-500">Claude Code 入力</p><p class="font-mono text-sm text-brand-700">低成果広告を改善して</p></div>
+        <div class="bg-ink-900 rounded-lg px-3 py-2"><p class="text-xs text-ink-400">ターミナル（段階実行）</p><p class="font-mono text-sm text-green-300">python3 scripts/anomaly.py<br>python3 scripts/copy_gen.py --n 5 --axis benefit</p></div>
+      </div>
+    </div>
+    <div class="card p-4">
+      <div class="flex items-center gap-2 mb-1"><span class="badge bg-amber-500/10 text-amber-700 text-xs">4モジュール連携</span><p class="font-bold text-sm">週次レビュー</p></div>
+      <p class="text-xs text-ink-500">集計 &rarr; トレンド &rarr; テスト判定 &rarr; 勝ちパターン登録 &rarr; 次週提案</p>
+      <div class="grid sm:grid-cols-2 gap-2 mt-2">
+        <div class="bg-surface-50 rounded-lg px-3 py-2"><p class="text-xs text-ink-500">Claude Code 入力</p><p class="font-mono text-sm text-brand-700">週次レビュー</p></div>
+        <div class="bg-ink-900 rounded-lg px-3 py-2"><p class="text-xs text-ink-400">ターミナル</p><p class="font-mono text-sm text-green-300">python3 scripts/daily_loop.py --weekly</p></div>
+      </div>
+    </div>
+    <div class="card p-4">
+      <div class="flex items-center gap-2 mb-1"><span class="badge bg-amber-500/10 text-amber-700 text-xs">3モジュール連携</span><p class="font-bold text-sm">学習メモリ更新</p></div>
+      <p class="text-xs text-ink-500">統計検証 &rarr; パターン登録 &rarr; 劣化検知 &rarr; 設定更新</p>
+      <div class="grid sm:grid-cols-2 gap-2 mt-2">
+        <div class="bg-surface-50 rounded-lg px-3 py-2"><p class="text-xs text-ink-500">Claude Code 入力</p><p class="font-mono text-sm text-brand-700">学習して</p></div>
+        <div class="bg-ink-900 rounded-lg px-3 py-2"><p class="text-xs text-ink-400">ターミナル</p><p class="font-mono text-sm text-green-300">python3 scripts/update_memory.py --validate</p></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="font-bold text-sm text-ink-700 mb-3 flex items-center gap-2"><i data-lucide="command" class="w-4 h-4 text-brand-500"></i> 個別コマンド</h3>
+  <div class="grid sm:grid-cols-2 gap-3">
+    <div class="card p-3 text-sm">
+      <p class="text-ink-600 mb-1">見出しを10パターン生成</p>
+      <code class="cmd"><span class="cmd-gray">$</span> python3 scripts/copy_gen.py --n 10 --axis benefit</code>
+    </div>
+    <div class="card p-3 text-sm">
+      <p class="text-ink-600 mb-1">A/Bテスト判定</p>
+      <code class="cmd"><span class="cmd-gray">$</span> python3 scripts/stat_test.py --exp exp_001</code>
+    </div>
+    <div class="card p-3 text-sm">
+      <p class="text-ink-600 mb-1">異常検知</p>
+      <code class="cmd"><span class="cmd-gray">$</span> python3 scripts/anomaly.py --write</code>
+    </div>
+    <div class="card p-3 text-sm">
+      <p class="text-ink-600 mb-1">予算配分（Thompson Sampling）</p>
+      <code class="cmd"><span class="cmd-gray">$</span> python3 scripts/bandit.py --budget 50000</code>
+    </div>
+    <div class="card p-3 text-sm">
+      <p class="text-ink-600 mb-1">ダッシュボード起動</p>
+      <code class="cmd"><span class="cmd-gray">$</span> python3 -m http.server 8765 --directory dashboard</code>
+    </div>
+    <div class="card p-3 text-sm">
+      <p class="text-ink-600 mb-1">macOS 自動実行セットアップ</p>
+      <code class="cmd"><span class="cmd-gray">$</span> bash scripts/install_launchd.sh</code>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 今日のTODO -->
+<!-- ============================================ -->
+<section>
+  <h2 class="font-outfit text-2xl font-700 mb-6 flex items-center gap-2"><i data-lucide="check-square" class="w-6 h-6 text-brand-500"></i> 今日のTODO</h2>
+  <div class="card p-6 space-y-4">
+    <div>
+      <h3 class="text-sm font-bold text-red-600 mb-2">高優先度</h3>
+      <div class="space-y-2">
+        <div class="flex items-start gap-3 p-3 bg-red-50/50 rounded-lg"><i data-lucide="alert-circle" class="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0"></i><div><p class="text-sm font-medium">ad_004（FUD訴求）のCPA悪化トレンドを深掘り分析</p><p class="text-xs text-ink-500 font-mono">実行: python3 scripts/anomaly.py</p></div></div>
+        <div class="flex items-start gap-3 p-3 bg-red-50/50 rounded-lg"><i data-lucide="alert-circle" class="w-4 h-4 text-red-400 mt-0.5 flex-shrink-0"></i><div><p class="text-sm font-medium">ad_002の問いかけ型見出しを5本リライト</p><p class="text-xs text-ink-500 font-mono">実行: python3 scripts/copy_gen.py --n 5 --axis question</p></div></div>
+      </div>
+    </div>
+    <div>
+      <h3 class="text-sm font-bold text-amber-600 mb-2">中優先度</h3>
+      <div class="space-y-2">
+        <div class="flex items-start gap-3 p-3 bg-amber-50/50 rounded-lg"><i data-lucide="clock" class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0"></i><div><p class="text-sm font-medium">exp_001 の中間判定</p><p class="text-xs text-ink-500 font-mono">実行: python3 scripts/stat_test.py --exp exp_001</p></div></div>
+        <div class="flex items-start gap-3 p-3 bg-amber-50/50 rounded-lg"><i data-lucide="clock" class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0"></i><div><p class="text-sm font-medium">Meta Ads API認証の設定</p><p class="text-xs text-ink-500 font-mono">手順: docs/setup.md の Step 3 を参照</p></div></div>
+      </div>
+    </div>
+    <div>
+      <h3 class="text-sm font-bold text-ink-500 mb-2">低優先度</h3>
+      <div class="flex items-start gap-3 p-3 bg-surface-50 rounded-lg"><i data-lucide="minus" class="w-4 h-4 text-ink-400 mt-0.5 flex-shrink-0"></i><div><p class="text-sm font-medium">週次パターン劣化チェック</p><p class="text-xs text-ink-500 font-mono">実行: python3 scripts/update_memory.py --validate</p></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-white/50 border-t border-surface-200 py-8 mt-16 text-center text-sm text-ink-500">
+  <p class="font-outfit font-semibold text-ink-700 mb-1">自走マーケティングOS v0.2</p>
+  <p>8 modules &middot; 39 skills &middot; 60 files &middot; Powered by Claude</p>
+  <p class="mt-2 text-xs">Bayesian A/B &middot; Thompson Sampling &middot; 4-Layer Guardrails &middot; Prompt Caching</p>
+</footer>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>

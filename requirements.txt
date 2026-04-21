@@ -1,0 +1,18 @@
+# 自走マーケティングOS — Python依存
+# 最小構成: 全てオプショナル（defensive import済。なくても dry_run は動く）
+
+# --- 必須（推奨） ---
+pyyaml>=6.0            # config読み込み（なくてもmini parserで動作）
+requests>=2.31         # HTTP汎用（Canva・Slack）
+
+# --- Claude API（Phase 6D） ---
+anthropic>=0.39.0
+
+# --- Google Ads API（Phase 6B/6C） ---
+google-ads>=23.1.0
+
+# --- Meta Marketing API（Phase 6B/6C） ---
+facebook-business>=19.0.0
+
+# --- その他（開発用） ---
+# pytest>=7.4.0

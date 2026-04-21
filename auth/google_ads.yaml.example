@@ -1,0 +1,8 @@
+# Google Ads API 認証設定（コピーして google_ads.yaml にリネーム）
+# 参考: https://developers.google.com/google-ads/api/docs/client-libs/python/configuration
+developer_token: YOUR_DEVELOPER_TOKEN
+client_id: YOUR_OAUTH2_CLIENT_ID
+client_secret: YOUR_OAUTH2_CLIENT_SECRET
+refresh_token: YOUR_OAUTH2_REFRESH_TOKEN
+login_customer_id: ""    # マネージャーアカウント経由時のみ。10桁ハイフンなし
+use_proto_plus: True

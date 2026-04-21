@@ -1,0 +1,5 @@
+{"id":"t_001","content":"ad_004（FUD訴求）のCPA悪化トレンドを深掘り分析","dept":"analytics","priority":"high","status":"pending","created_at":"2026-04-14T08:00:00+09:00"}
+{"id":"t_002","content":"ad_002の問いかけ型見出しを5本リライト","dept":"ad_copy","priority":"high","status":"pending","created_at":"2026-04-14T08:00:00+09:00"}
+{"id":"t_003","content":"exp_001 の中間判定（P(A>B)計算）","dept":"analytics","priority":"medium","status":"pending","created_at":"2026-04-14T08:00:00+09:00"}
+{"id":"t_004","content":"Meta Ads API認証の設定（.env整備）","dept":"distribution","priority":"medium","status":"pending","created_at":"2026-04-14T08:00:00+09:00"}
+{"id":"t_005","content":"週次パターン劣化チェック","dept":"memory","priority":"low","status":"pending","created_at":"2026-04-14T08:00:00+09:00"}

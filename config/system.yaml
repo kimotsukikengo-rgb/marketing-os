@@ -1,0 +1,129 @@
+system:
+  name: 自走マーケティングOS
+  version: 0.2.0
+  phase: 6
+  timezone: Asia/Tokyo
+  language: ja
+
+# 実行モード: dry_run | sandbox | production
+# dry_run: APIを一切叩かずrunsに予定アクションだけ記録
+# sandbox: Google/Metaのテストアカウントに実行
+# production: 本番アカウントへ実行
+mode: dry_run
+
+# 安全装置（OS側の絶対上限。アプリロジックより上の最終防衛線）
+safety:
+  hard_budget_cap_jpy: 100000      # 日次予算の絶対上限。超過で例外
+  require_human_days: 7            # 本番開始から7日間は全アクション承認必須
+  max_pauses_per_day: 10           # 1日に停止できる広告数の上限
+  max_new_ads_per_day: 20          # 1日に新規作成できる広告数の上限
+  reconciliation_enabled: true     # 実行後にstate照合
+  staged_rollout_sleep_sec: 300    # 1アクションごとの待機秒数
+  llm_daily_token_cap: 500000      # Claude APIの1日トークン上限
+
+# ガードレール（自動停止・人間承認ゲート）
+guardrails:
+  daily_spend_cap_jpy: 50000
+  campaign_pause_cpa_ratio: 1.5
+  min_impressions_for_decision: 1000
+  exploration_ratio: 0.20
+  human_approval_required:
+    - budget_increase_over_30pct
+    - new_channel_launch
+    - memory_delete
+
+# 統計設定
+statistics:
+  method: bayesian
+  credible_interval: 0.95
+  rope: 0.02
+  min_samples: 500
+  early_stop_probability: 0.95
+
+# KPI目標
+kpi_targets:
+  ctr_min: 0.020
+  cvr_min: 0.030
+  cpa_max_jpy: 4000
+  roas_min: 3.0
+
+# 異常検知
+anomaly_detection:
+  zscore_threshold: 2.5
+  iqr_multiplier: 1.5
+  wow_change_threshold: 0.30
+
+# バンディット（予算配分）
+bandit:
+  algorithm: thompson_sampling
+  prior_alpha: 1
+  prior_beta: 1
+  rebalance_frequency: daily
+
+# LLM / コスト最適化
+llm:
+  provider: anthropic
+  model: claude-opus-4-6
+  prompt_caching: true
+  cache_ttl: 5m                # 5m or 1h
+  batch_size: 20
+  max_retries: 3
+  max_tokens_per_call: 4096
+
+# 配信チャネル
+channels:
+  google_ads:
+    enabled: false             # 認証情報が揃ったらtrue
+    customer_id: ""            # 10桁ハイフンなし
+    login_customer_id: ""      # マネージャーアカウント使用時
+    auth_file: auth/google_ads.yaml
+  meta_ads:
+    enabled: false
+    ad_account_id: ""          # act_XXXXXX 形式
+    auth_file: auth/meta_config.json
+
+# Canva
+canva:
+  enabled: false
+  auth_file: auth/canva_config.json
+  template_ids:
+    hero: ""
+    testimonial: ""
+    price_card: ""
+
+# 通知
+notifications:
+  slack_enabled: false
+  email_enabled: false
+  notify_on:
+    - guardrail_critical
+    - anomaly_high
+    - execution_error
+    - daily_summary
+
+# 部署一覧
+departments:
+  - id: secretary
+    name: 秘書
+    skills: 5
+  - id: ceo
+    name: CEO（統括AI）
+    skills: 6
+  - id: ad_copy
+    name: 広告コピー生成部
+    skills: 5
+  - id: data_mgmt
+    name: データ管理部
+    skills: 4
+  - id: creative
+    name: クリエイティブ部
+    skills: 4
+  - id: distribution
+    name: 配信連携部
+    skills: 4
+  - id: analytics
+    name: 分析部
+    skills: 6
+  - id: memory
+    name: メモリ管理部
+    skills: 5

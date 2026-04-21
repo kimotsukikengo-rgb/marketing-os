@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.DS_Store
+dashboard/state.json
+data/_snapshots/
+data/logs/
+auth/google_ads.yaml
+auth/meta_config.json
+auth/canva_config.json
+!auth/*.example
